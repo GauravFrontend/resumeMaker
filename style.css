@@ -1,0 +1,254 @@
+/* Scientific Pro Resume Styling */
+/* Clean, professional, single-column layout optimized for PDF export */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ===== ROOT VARIABLES ===== */
+:root {
+  --primary-color: #1a1a1a;
+  --secondary-color: #4a5568;
+  --accent-color: #2563eb;
+  --border-color: #e2e8f0;
+  --bg-color: #ffffff;
+  --heading-color: #0f172a;
+  
+  /* Typography */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-size-base: 10.5pt;
+  --line-height-base: 1.5;
+  
+  /* Spacing */
+  --spacing-xs: 4pt;
+  --spacing-sm: 8pt;
+  --spacing-md: 12pt;
+  --spacing-lg: 16pt;
+  --spacing-xl: 24pt;
+}
+
+/* ===== BASE STYLES ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--primary-color);
+  background-color: #f8f9fa;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#resume-container {
+  max-width: 8.5in;
+  margin: 20px auto;
+  padding: 0.75in 0.75in;
+  background-color: var(--bg-color);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  min-height: 11in;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1 {
+  font-size: 28pt;
+  font-weight: 700;
+  color: var(--heading-color);
+  margin-bottom: var(--spacing-xs);
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  font-size: 14pt;
+  font-weight: 600;
+  color: var(--heading-color);
+  margin-top: var(--spacing-xl);
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-xs);
+  border-bottom: 2px solid var(--accent-color);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+h2:first-of-type {
+  margin-top: var(--spacing-lg);
+}
+
+h3 {
+  font-size: 11.5pt;
+  font-weight: 600;
+  color: var(--heading-color);
+  margin-top: var(--spacing-lg);
+  margin-bottom: var(--spacing-sm);
+}
+
+p {
+  margin-bottom: var(--spacing-md);
+  color: var(--secondary-color);
+}
+
+strong {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+em {
+  font-style: italic;
+  color: var(--secondary-color);
+}
+
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+/* ===== HEADER SECTION ===== */
+#resume-container > h1 {
+  margin-bottom: 0;
+}
+
+#resume-container > h1 + p {
+  font-size: 10pt;
+  color: var(--secondary-color);
+  margin-bottom: var(--spacing-sm);
+  line-height: 1.6;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: var(--spacing-lg) 0;
+}
+
+/* ===== LISTS ===== */
+ul {
+  margin-left: 18pt;
+  margin-bottom: var(--spacing-md);
+}
+
+li {
+  margin-bottom: var(--spacing-sm);
+  color: var(--secondary-color);
+  line-height: 1.6;
+}
+
+li::marker {
+  color: var(--accent-color);
+}
+
+/* Technical Skills - Inline List */
+h2 + p strong {
+  color: var(--heading-color);
+  display: inline-block;
+  min-width: 90pt;
+}
+
+/* ===== PROFESSIONAL EXPERIENCE ===== */
+h3 + p {
+  font-size: 10pt;
+  font-style: italic;
+  color: var(--secondary-color);
+  margin-bottom: var(--spacing-md);
+}
+
+/* ===== LINKS & CONTACT INFO ===== */
+p a {
+  font-size: 10pt;
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  @page {
+    size: letter;
+    margin: 0.5in 0.75in;
+  }
+  
+  body {
+    background-color: white;
+    margin: 0;
+    padding: 0;
+  }
+  
+  #resume-container {
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    min-height: auto;
+  }
+  
+  /* Prevent page breaks inside elements */
+  h1, h2, h3 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  
+  ul, ol {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  
+  li {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  
+  /* Keep job entries together */
+  h3 {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  
+  h3 + p + ul {
+    page-break-before: avoid;
+    break-before: avoid;
+  }
+  
+  /* Remove interactive elements */
+  a {
+    color: var(--primary-color);
+    text-decoration: none;
+  }
+  
+  a[href^="http"]:after {
+    content: "";
+  }
+  
+  /* Optimize colors for print */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    color-adjust: exact;
+  }
+  
+  /* Ensure borders print correctly */
+  h2 {
+    border-bottom: 2px solid var(--accent-color) !important;
+  }
+  
+  /* Remove shadows and backgrounds that waste ink */
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+}
+
+/* ===== DARK MODE FOR SCREEN (Optional) ===== */
+@media screen and (prefers-color-scheme: dark) {
+  body {
+    background-color: #1a1a1a;
+  }
+  
+  #resume-container {
+    background-color: #ffffff;
+  }
+}

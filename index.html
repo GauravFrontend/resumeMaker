@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Alexandra Chen - Senior Full Stack Engineer Resume">
+  <title>Resume Preview | Alexandra Chen</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="resume-container">
+    <!-- Markdown content will be dynamically rendered here -->
+    Loading resume...
+  </div>
+
+  <script type="module">
+    import { marked } from 'https://cdn.jsdelivr.net/npm/marked@11.1.1/+esm';
+
+    // Configure marked for better rendering
+    marked.setOptions({
+      breaks: true,
+      gfm: true,
+    });
+
+    async function loadResume() {
+      try {
+        const response = await fetch('/resume.md');
+        const markdown = await response.text();
+        const html = marked.parse(markdown);
+        document.getElementById('resume-container').innerHTML = html;
+      } catch (error) {
+        console.error('Error loading resume:', error);
+        document.getElementById('resume-container').innerHTML = 
+          '<p style="color: red;">Error loading resume. Make sure resume.md exists.</p>';
+      }
+    }
+
+    // Load resume on page load
+    loadResume();
+
+    // Hot reload for dev mode - refresh when resume.md changes
+    if (import.meta.hot) {
+      import.meta.hot.accept(() => {
+        loadResume();
+      });
+    }
+  </script>
+</body>
+</html>
